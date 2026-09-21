@@ -12,6 +12,7 @@ in
     enable = true;
 
     virtualHosts."opencode.lukesc.com" = mkConf "4096";
+    virtualHosts."fs.lukesc.com" = mkConf "5000";
   };
 
   age.secrets.lukesc_com_key = {

@@ -11,6 +11,7 @@
         hostname = [
           "ssh"
           "opencode"
+          "fs"
         ];
 
         iface = config.services.tailscale.interfaceName;
