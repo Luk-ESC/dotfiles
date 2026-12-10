@@ -94,6 +94,7 @@ in
           # "Mod+V".action = spawnIpc "launcher clipboard";
           "Mod+C".action = close-window;
 
+          # FIXME: Remove XF86 prefixes after the next niri release (after 26.04).
           # Audio
           XF86AudioRaiseVolume.action = spawn pamixer "--increase" "5";
           XF86AudioLowerVolume.action = spawn pamixer "--decrease" "5";
