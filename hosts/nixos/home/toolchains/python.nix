@@ -26,8 +26,7 @@ let
       fpylll
       trimesh
       jupyter
-
-      # (callPackage ../../../../pkgs/libdebug.nix { })
+      libdebug
     ]
   );
 in
