@@ -1,5 +1,6 @@
 {
   ida,
+  binja,
   pkgs,
   lib,
   minimal,
@@ -17,14 +18,12 @@
     ./warp.nix
   ]);
 
-  programs.binary-ninja = {
-    enable = true;
-    package = pkgs.binary-ninja-personal-wayland;
-  };
+  atlas.binaryninja.enable = true;
 
   home.packages = lib.optionals (!minimal) (
     with pkgs;
     [
+      binja
       steam
       teams-for-linux
       retroarch-free
@@ -32,7 +31,7 @@
       mysql-workbench
       mattermost-desktop
       maltego
-      ida
+      # ida
       geogebra6
       dbeaver-bin
       burpsuite

@@ -14,7 +14,7 @@ let
       pwntools
       requests
       # FIXME(nixos/nixpkgs #501379): doesn't build on 26.05
-      angr
+      # angr
       flask
       z3-solver
       numpy
@@ -27,7 +27,7 @@ let
       trimesh
       jupyter
 
-      (callPackage ../../../../pkgs/libdebug.nix { })
+      # (callPackage ../../../../pkgs/libdebug.nix { })
     ]
   );
 in
