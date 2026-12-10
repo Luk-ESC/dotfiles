@@ -8,8 +8,8 @@
       src = pkgs.fetchFromGitHub {
         owner = "Luk-ESC";
         repo = "howdy";
-        rev = "fd9f11b2a051783b0f843ee35fc239ab0b6aade5";
-        hash = "sha256-5jFPMpL6oYp+opLAHDmyf2lsTVdvK0oviakD9gFYiNY=";
+        rev = "d3ab99382f88f043d15f15c1450ab69433892a1c";
+        hash = "sha256-Xd/uScMnX1GMwLD5GYSbE2CwEtzrhwHocsv0ESKV8IM=";
       };
     };
 
