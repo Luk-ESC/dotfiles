@@ -8,6 +8,7 @@
       session_serialization = false;
       default_shell = "zsh";
 
+      on_quit = "quit";
       on_force_close = "quit";
       scroll_buffer_size = 100000;
 
