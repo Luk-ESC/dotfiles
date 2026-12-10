@@ -2,9 +2,9 @@
   description = "Eschbacher is a great dotfile";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -32,7 +32,7 @@
     };
 
     stylix = {
-      url = "github:nix-community/stylix/release-26.05";
+      url = "github:nix-community/stylix/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.systems.follows = "systems";
     };
@@ -40,9 +40,6 @@
     agenix = {
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
-      inputs.systems.follows = "systems";
-      inputs.darwin.follows = "";
     };
 
     secrets.url = "git+ssh://git@github.com/Luk-ESC/secrets?ref=main";
@@ -76,10 +73,12 @@
     pwndbg = {
       url = "github:pwndbg/pwndbg";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs-x86_64-darwin.follows = "";
     };
 
     binary-ninja = {
-      url = "github:jchv/nix-binary-ninja";
+      # Pin to Binary Ninja 6.0.10601 to match the available licensed installer.
+      url = "github:jchv/nix-binary-ninja/2013beae2046934c5c2faa1fb88e6852f147712f";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-utils.inputs.systems.follows = "systems";
     };
@@ -131,11 +130,18 @@
       nixos = {
         name = "nixos";
         extraModules = [
-          {
-            stylix.image = (assets.outPath + "/wallpapers/default");
+          (
+            { pkgs, ... }:
+            {
+              stylix.image = (assets.outPath + "/wallpapers/default");
 
-            nixpkgs.overlays = [ binary-ninja.overlays.default ];
-          }
+              home-manager.extraSpecialArgs.ida = pkgs.callPackage (private + "/pkgs/ida.nix") { };
+              home-manager.extraSpecialArgs.binja =
+                binary-ninja.packages.${system}.binary-ninja-personal-wayland.override {
+                  inherit (pkgs) callPackage;
+                };
+            }
+          )
 
           stylix.nixosModules.stylix
           niri.nixosModules.niri
@@ -146,7 +152,6 @@
           fenix = fenix.packages.${system};
           extensions = firefox-extensions.packages.${system};
           pwndbg = pwndbg.packages.${system}.default;
-          ida = private.packages.${system}.ida;
           copai = copai.packages.${system}.default;
         };
         homeSharedModules = [
@@ -154,7 +159,6 @@
           agenix.homeManagerModules.default
           keep.homeManagerModules.default
           keep.homeManagerModules.stylix
-          binary-ninja.hmModules.binaryninja
         ];
       };
 
