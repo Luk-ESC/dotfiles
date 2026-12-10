@@ -43,9 +43,10 @@
 
         mount -t btrfs -o subvol=${subvol} ${disk} /btrfs_tmp
 
-        for i in $(find /btrfs_tmp/ -maxdepth 1 -mtime +30); do
-            btrfs subvolume delete --recursive "$i"
-        done
+        # Exclude the mounted parent directory and the current symlink.
+        while IFS= read -r -d "" old_root; do
+            btrfs subvolume delete --recursive "$old_root"
+        done < <(find /btrfs_tmp/ -mindepth 1 -maxdepth 1 -type d -mtime +30 -print0)
 
         timestamp=$(TZ="${tz}" date "+%Y-%m-%d_%H:%M:%S")
         new_root="/btrfs_tmp/$timestamp"
