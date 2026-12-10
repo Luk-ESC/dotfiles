@@ -137,9 +137,10 @@
 
               home-manager.extraSpecialArgs.ida = pkgs.callPackage (private + "/pkgs/ida.nix") { };
               home-manager.extraSpecialArgs.binja =
-                binary-ninja.packages.${system}.binary-ninja-personal-wayland.override {
-                  inherit (pkgs) callPackage;
-                };
+                binary-ninja.packages.${system}.binary-ninja-personal-wayland.override
+                  {
+                    inherit (pkgs) callPackage;
+                  };
             }
           )
 
@@ -226,7 +227,7 @@
             private.nixosModules.default
 
             {
-              age.identityPaths = [ "/persistent/data/home/eschb/Projects/nixcfg/keys/id_ed25519" ];
+              age.identityPaths = [ "/persistent/data/home/eschb/Projects/nixcfg/keys/age-pq.txt" ];
             }
           ];
         };
