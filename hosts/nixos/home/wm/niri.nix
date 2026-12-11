@@ -206,10 +206,24 @@ in
           open-maximized = true;
         }
         {
-          matches = [
-            { app-id = "^firefox$"; }
-            { app-id = "^com.vector35.binaryninja$"; }
-          ];
+          matches = [ { app-id = "^firefox$"; } ];
+
+          popups = {
+            opacity = 0.8;
+            geometry-corner-radius = {
+              bottom-left = 24.0;
+              bottom-right = 24.0;
+              top-left = 24.0;
+              top-right = 24.0;
+            };
+            background-effect = {
+              blur = true;
+              saturation = 3;
+            };
+          };
+        }
+        {
+          matches = [ { app-id = "^com.vector35.binaryninja$"; } ];
 
           popups = {
             opacity = 0.8;
