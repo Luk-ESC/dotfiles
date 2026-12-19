@@ -1,11 +1,13 @@
 {
   programs.vesktop = {
     enable = true;
+    mutableSettings = true;
     settings = {
       discordBranch = "stable";
       arRPC = true;
       minimizeToTray = false;
       checkUpdates = false;
+      webRTCIPHandlingPolicy = "default_public_and_private_interfaces";
     };
 
     vencord.settings = {
